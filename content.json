@@ -206,6 +206,28 @@
   "cases": [
     {
       "label": {
+        "en": "FINANCIAL PROCESS AUTOMATION",
+        "fr": "AUTOMATISATION DES PROCESSUS FINANCIERS"
+      },
+      "title": {
+        "en": "Daily ECB exchange rate, loaded with no copy-paste",
+        "fr": "Le taux de change BCE du jour, sans copier-coller"
+      },
+      "summary": {
+        "en": "Record to Report, treasury. A Power Automate flow reads the official ECB reference rate every day at 17:00 CET. First of a series: supplier advances, purchase orders and invoices are next.",
+        "fr": "Record to Report, trésorerie. Un flux Power Automate lit chaque jour à 17h le taux de référence officiel de la BCE. Le premier d'une série : avances fournisseurs, bons de commande et factures arrivent."
+      },
+      "metrics": "Power Automate, ~20 min/day → 1 min (simulated), 0 typing errors",
+      "image": "assets/uploads/ecb-flow.jpg",
+      "color": "lavender",
+      "link": "https://github.com/madamemaritza/madamemaritza/tree/main/use-cases/01-r2r-ecb-exchange-rate",
+      "button": {
+        "en": "See the flow",
+        "fr": "Voir le flux"
+      }
+    },
+    {
+      "label": {
         "en": "PROCESS INTELLIGENCE",
         "fr": "PROCESS INTELLIGENCE"
       },
@@ -224,7 +246,8 @@
       "button": {
         "en": "Read the case",
         "fr": "Lire le cas"
-      }
+      },
+      "hidden": true
     },
     {
       "label": {
