@@ -228,6 +228,28 @@
     },
     {
       "label": {
+        "en": "FINANCIAL PROCESS AUTOMATION",
+        "fr": "AUTOMATISATION DES PROCESSUS FINANCIERS"
+      },
+      "title": {
+        "en": "Supplier advances cleared every week, not once a quarter",
+        "fr": "Les avances fournisseurs soldées chaque semaine, pas une fois par trimestre"
+      },
+      "summary": {
+        "en": "Procure to Pay. A Power Automate flow matches every open advance with its final invoice by PO, clears it, and only sends the ones stuck for 60+ days to a human.",
+        "fr": "Procure to Pay. Un flux Power Automate rapproche chaque avance ouverte de sa facture finale par bon de commande, la solde, et n'envoie à un humain que celles bloquées depuis plus de 60 jours."
+      },
+      "metrics": "Power Automate, Excel Online, 6 → 3 cleared + 2 alerts",
+      "image": "assets/uploads/advances-flow.jpg",
+      "color": "lilac",
+      "link": "https://github.com/madamemaritza/madamemaritza/tree/main/use-cases/02-p2p-supplier-advances",
+      "button": {
+        "en": "See the flow",
+        "fr": "Voir le flux"
+      }
+    },
+    {
+      "label": {
         "en": "PROCESS INTELLIGENCE",
         "fr": "PROCESS INTELLIGENCE"
       },
