@@ -217,7 +217,7 @@
         "en": "Record to Report, treasury. A Power Automate flow reads the official ECB reference rate every day at 17:00 CET. First of a series: supplier advances, purchase orders and invoices are next.",
         "fr": "Record to Report, trésorerie. Un flux Power Automate lit chaque jour à 17h le taux de référence officiel de la BCE. Le premier d'une série : avances fournisseurs, bons de commande et factures arrivent."
       },
-      "metrics": "Power Automate, ~20 min/day → 1 min (simulated), 0 typing errors",
+      "metrics": "Power Automate, RSS ECB/BCE, 20 min → 1 min",
       "image": "assets/uploads/ecb-flow.jpg",
       "color": "lavender",
       "link": "https://github.com/madamemaritza/madamemaritza/tree/main/use-cases/01-r2r-ecb-exchange-rate",
