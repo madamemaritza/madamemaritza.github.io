@@ -334,15 +334,6 @@
   "certs": [],
   "lab": [
     {
-      "title": "Power Automate use cases",
-      "text": {
-        "en": "R2R, P2P, O2C: one flow per process",
-        "fr": "R2R, P2P, O2C : un flux par processus"
-      },
-      "link": "https://github.com/madamemaritza/madamemaritza/tree/main/use-cases",
-      "color": "lavender"
-    },
-    {
       "title": "Text-to-SIPOC",
       "text": {
         "en": "Plain words in, SIPOC out",
