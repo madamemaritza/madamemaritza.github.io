@@ -1,7 +1,7 @@
 {
   "settings": {
     "name": "Maritza Cieza",
-    "email": "[email]",
+    "email": "madamemaritza.tech@gmail.com",
     "github": "https://github.com/madamemaritza",
     "linkedin": "https://linkedin.com/in/maritzacieza",
     "tiktok": "",
@@ -37,7 +37,7 @@
   },
   "stats": [
     {
-      "value": "~50",
+      "value": "50+",
       "label": {
         "en": "automations delivered",
         "fr": "automatisations livrées"
@@ -53,10 +53,10 @@
       "color": "lilac"
     },
     {
-      "value": "~8k",
+      "value": "10k",
       "label": {
-        "en": "people learning BPMN and process mining with me",
-        "fr": "personnes qui apprennent le BPMN et le process mining avec moi"
+        "en": "people learning BPMN and process mining with me on LinkedIn and TikTok",
+        "fr": "personnes qui apprennent le BPMN et le process mining avec moi sur LinkedIn et TikTok"
       },
       "color": "pink"
     }
@@ -188,7 +188,7 @@
         "en": "Deterministic workflows for the stable, rule-based steps.",
         "fr": "Des workflows déterministes pour les étapes stables et basées sur des règles."
       },
-      "tools": "UiPath, Power Automate, n8n"
+      "tools": "UiPath, Power Automate, Copilot Studio, n8n"
     },
     {
       "lane": "2",
@@ -277,14 +277,14 @@
         "fr": "AUTOMATISATION INTELLIGENTE"
       },
       "title": {
-        "en": "Delivered ~50 Procure-to-Pay automations for a shared services center serving 4 countries",
-        "fr": "Une cinquantaine d'automatisations Procure-to-Pay pour un CSP qui couvre 4 pays"
+        "en": "Delivered 50+ automations for a shared services center serving 4 countries",
+        "fr": "Plus de 50 automatisations pour un CSP qui couvre 4 pays"
       },
       "summary": {
         "en": "Alicorp. I mapped what every person in the center spent their time on, ranked the backlog against the balanced scorecard, and cleaned up each process before it got automated with UiPath.",
         "fr": "Alicorp. J'ai cartographié le temps de chaque personne du centre, priorisé le backlog selon le balanced scorecard, et nettoyé chaque processus avant de l'automatiser avec UiPath."
       },
-      "metrics": "~50 automations, 4 countries, 50 key users",
+      "metrics": "50+ automations, 20+ high-complexity, 4 countries, 50 key users",
       "image": "",
       "color": "lilac",
       "link": "",
@@ -306,7 +306,7 @@
         "en": "Side project. You describe a process in plain language. Bernie structures it, points out steps worth questioning, and turns the result into a workflow.",
         "fr": "Projet personnel. Vous décrivez un processus en langage naturel. Bernie le structure, signale les étapes à remettre en question et le transforme en workflow."
       },
-      "metrics": "[metric 1], [metric 2]",
+      "metrics": "10 AI agents, 20 startups & scaleups, 50 business users, 5 CFOs & CTOs",
       "image": "assets/bernie.jpg",
       "color": "pink",
       "link": "",
@@ -401,7 +401,8 @@
       },
       "name": "[Full name]",
       "role": "[Job title]",
-      "photo": ""
+      "photo": "",
+      "hidden": true
     },
     {
       "quote": {
@@ -410,7 +411,8 @@
       },
       "name": "[Full name]",
       "role": "[Job title]",
-      "photo": ""
+      "photo": "",
+      "hidden": true
     },
     {
       "quote": {
@@ -419,7 +421,8 @@
       },
       "name": "[Full name]",
       "role": "[Job title]",
-      "photo": ""
+      "photo": "",
+      "hidden": true
     }
   ],
   "contact": {

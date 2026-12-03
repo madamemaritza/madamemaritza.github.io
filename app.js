@@ -46,7 +46,7 @@
     '<header class="topbar pad"><a class="logo name-font" style="font-size:24px" href="#top">' + esc(s.name) + '</a>' +
       '<button class="menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="mainnav" aria-label="Main">' +
-      '<a href="#about">' + ui.about + '</a><a href="#method">' + ui.how + '</a><a href="#work">' + ui.cases + '</a><a href="#words">' + ui.wordsNav + '</a>' +
+      '<a href="#about">' + ui.about + '</a><a href="#method">' + ui.how + '</a><a href="#work">' + ui.cases + '</a>' + (visible(c.testimonials).length ? '<a href="#words">' + ui.wordsNav + '</a>' : '') +
       (s.github ? '<a href="' + link(s.github) + '">GitHub</a>' : '') +
       '<button class="lang" type="button" id="lang">' + (lang === 'en' ? 'FR' : 'EN') + '</button>' +
       '<a class="btn btn-ink" style="padding:10px 22px" href="' + link(resume) + '">' + ui.resume + '</a></nav></header>' +
@@ -97,9 +97,9 @@
       visible(c.lab).map(function (x) { return '<a class="lab-item bg-' + color(x.color) + '" href="' + link(x.link) + '"><strong>' + esc(x.title) + '</strong><br><span style="font-size:14px">' + t(x.text) + '</span></a>'; }).join('') +
     '</div></section>' +
 
-    '<section id="words" class="words pad bg-white"><p class="eyebrow">' + ui.words + '</p><h2 class="h2" style="margin-bottom:32px">' + ui.wordsT + '</h2><div class="grid grid-3">' +
+    (visible(c.testimonials).length ? '<section id="words" class="words pad bg-white"><p class="eyebrow">' + ui.words + '</p><h2 class="h2" style="margin-bottom:32px">' + ui.wordsT + '</h2><div class="grid grid-3">' +
       visible(c.testimonials).map(function (x) { return '<figure class="quote"><blockquote>“' + t(x.quote) + '”</blockquote><figcaption>' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') + '<span><strong>' + esc(x.name) + '</strong><br><span class="violet">' + esc(x.role) + '</span></span></figcaption></figure>'; }).join('') +
-    '</div></section>' +
+    '</div></section>' : '') +
 
     '<section id="contact" class="contact pad"><h2 class="h2">' + t(ct.title_a) + ' <span class="orchid">' + t(ct.title_b) + '</span></h2><p class="eyebrow" style="margin:0 0 32px">' + ui.talk + '</p>' +
       '<div class="steps-cta">' +
