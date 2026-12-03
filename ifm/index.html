@@ -9,26 +9,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 <style>
-  .plan-hero { padding-top: 40px; padding-bottom: 32px; }
+  .plan-hero { padding-top: 40px; padding-bottom: 28px; }
   .plan-hero h1 { margin: 10px 0 18px; font-size: clamp(36px, 5.5vw, 64px); line-height: 1.05; font-weight: 800; }
-  .plan-hero p { max-width: 760px; font-size: 18px; line-height: 1.6; }
+  .plan-hero p { max-width: 780px; font-size: 18px; line-height: 1.6; }
   .rule { margin-top: 22px; display: inline-block; padding: 14px 22px; border-radius: 20px; background: var(--white); font-weight: 600; }
-  .phase { display: flex; flex-direction: column; gap: 10px; }
-  .phase-days { font-size: 13px; letter-spacing: 3px; font-weight: 700; color: var(--violet); }
-  .phase h3 { margin: 0; font-size: 24px; font-weight: 800; }
-  .phase ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.55; font-size: 15px; }
-  .phase li { margin-bottom: 6px; }
-  .phase .deliv { margin-top: auto; padding-top: 12px; border-top: 2px dashed rgba(43,42,87,.25); font-size: 14px; }
+  .note { font-size: 14px; opacity: .8; }
   .section { padding-top: 48px; padding-bottom: 8px; }
+
+  /* Pipeline */
+  .pipe { position: relative; display: grid; grid-template-columns: 56px 1fr 40px 1fr 40px 1fr 56px; align-items: stretch; gap: 0; margin-top: 8px; }
+  .pipe-ev { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; text-align: center; }
+  .ev { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink); background: var(--white); }
+  .ev.end { border-width: 6px; }
+  .arrow-h { display: flex; align-items: center; justify-content: center; }
+  .arrow-h svg { width: 40px; height: 14px; }
+  .stage { border-radius: 28px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .stage-days { font-size: 12px; letter-spacing: 3px; font-weight: 700; color: var(--violet); }
+  .stage h3 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; }
+  .stage .goal { margin: 0; font-size: 14px; font-style: italic; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .steps li { background: rgba(255,255,255,.7); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.45; }
+  .steps li b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .milestone { margin-top: auto; display: flex; gap: 10px; align-items: flex-start; background: var(--ink); color: var(--cream); border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45; }
+  .diamond { flex: 0 0 14px; width: 14px; height: 14px; margin-top: 3px; background: var(--orchid); transform: rotate(45deg); border-radius: 2px; }
+  .lane-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; background: var(--white); }
+
+  /* Framework */
+  .fw { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+  .fw-card { border-radius: 22px; padding: 20px; background: var(--white); }
+  .fw-card .num { font-size: 13px; font-weight: 800; color: var(--violet); letter-spacing: 2px; }
+  .fw-card h4 { margin: 6px 0; font-size: 18px; font-weight: 800; }
+  .fw-card p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .matrix { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 640px; }
+  .quad { border-radius: 16px; padding: 14px; font-size: 14px; line-height: 1.4; }
+  .quad b { display: block; font-size: 15px; }
+
   .why li { margin-bottom: 10px; line-height: 1.55; }
   .proof { display: block; text-decoration: none; }
   .proof h3 { margin: 8px 0; font-size: 20px; font-weight: 800; }
   .proof p { margin: 0; font-size: 15px; line-height: 1.5; }
-  .note { font-size: 14px; opacity: .8; }
   .cta { padding-top: 48px; padding-bottom: 56px; text-align: center; }
   .cta .btn { margin: 6px; }
+
+  @media (max-width: 980px) {
+    .pipe { grid-template-columns: 1fr; gap: 10px; }
+    .pipe-ev { flex-direction: row; }
+    .arrow-h svg { transform: rotate(90deg); }
+  }
 </style>
 </head>
 <body>
@@ -42,48 +71,69 @@
   <section class="plan-hero pad">
     <p class="eyebrow">PLUTÔT QU'UNE LETTRE DE MOTIVATION</p>
     <h1>Mes 90 premiers jours <span class="orchid">chez ifm</span></h1>
-    <p>Vous cherchez quelqu'un qui transforme l'IA et la donnée en <strong>valeur mesurable</strong> pour les métiers. Voici concrètement ce que je ferai, sous la responsabilité du Responsable Qualité &amp; Organisation, en commençant là où ifm se joue sa réputation : la qualité et le service client.</p>
-    <div class="rule">Ma règle : éliminer, simplifier, puis automatiser. Et 20 % des cas d'usage pour 80 % du retour sur investissement.</div>
-    <p class="note" style="margin-top:18px">Plan construit depuis l'extérieur : ce sont des hypothèses que je confronterai au terrain dès la première semaine.</p>
+    <p>Vous cherchez quelqu'un qui transforme l'IA et la donnée en <strong>valeur mesurable</strong> pour les métiers. Avec mon expérience en finance, je commence par chiffrer où se trouve la valeur, puis je lance d'abord les quick wins qui en apportent le plus.</p>
+    <div class="rule">Ma règle : éliminer, simplifier, puis automatiser. Et 20 % des cas d'usage pour 80 % de la valeur.</div>
+    <p class="note" style="margin-top:18px">Plan construit depuis l'extérieur : des hypothèses que je confronterai à vos données dès la première semaine.</p>
   </section>
 
-  <section class="pad" aria-label="Plan 30-60-90">
-    <div class="grid grid-3">
-      <article class="card bg-lavender phase">
-        <span class="phase-days">JOURS 1 → 30</span>
-        <h3>Comprendre et mesurer</h3>
-        <ul>
-          <li>Objectifs et priorités avec le Responsable Qualité &amp; Organisation ; revue du système qualité et de la cartographie existante.</li>
-          <li>Immersion terrain : service client, ADV, hotline technique, logistique, commerce.</li>
-          <li>Cartographie BPMN des processus clés, à commencer par <strong>réclamations et retours clients</strong>.</li>
-          <li>Inventaire des données (ERP, CRM, e-mails, tickets) et de leur qualité.</li>
-          <li><strong>Baseline</strong> : délai de traitement des réclamations, causes récurrentes, commandes en anomalie, délai de réponse.</li>
+  <section class="pad" aria-label="Pipeline 30-60-90">
+    <p class="eyebrow">LE PIPELINE</p>
+    <div class="pipe">
+      <div class="pipe-ev"><span class="ev" aria-hidden="true"></span>Jour 1</div>
+      <article class="stage bg-lavender">
+        <span class="stage-days">JOURS 1 → 30</span>
+        <h3>Mesurer avant d'automatiser</h3>
+        <p class="goal">Découvrir les processus à partir des données, pas seulement des ateliers.</p>
+        <ul class="steps">
+          <li><b>Cadrage</b>Objectifs et priorités avec le Responsable Qualité &amp; Organisation.</li>
+          <li><b>Découverte par la donnée</b>Extraction des journaux d'événements (ERP, CRM, tickets) et process mining pour voir comment le travail se fait réellement.</li>
+          <li><b>Terrain</b>Immersion avec l'ADV, le service client, la logistique et la finance, puis cartographie BPMN.</li>
         </ul>
-        <p class="deliv"><strong>Livrable :</strong> backlog de cas d'usage IA/Data priorisé par Pareto (faisabilité × impact × valeur).</p>
+        <div class="milestone"><span class="diamond" aria-hidden="true"></span><span><strong>Livrable :</strong> le framework de priorisation et de création de valeur, et le backlog des cas d'usage classés.</span></div>
       </article>
-      <article class="card bg-lilac phase">
-        <span class="phase-days">JOURS 31 → 60</span>
-        <h3>Prouver vite</h3>
-        <ul>
-          <li><strong>Data :</strong> tableau de bord Power BI Qualité (réclamations, délais, causes), réutilisable en revue de direction.</li>
-          <li><strong>IA :</strong> assistant Copilot Studio sur la base documentaire (procédures, fiches techniques, FAQ), avec un humain dans la boucle.</li>
-          <li><strong>Automatisation :</strong> workflow Power Automate de qualification et de routage des réclamations.</li>
-          <li>Supprimer les étapes sans valeur repérées au mois 1, <em>avant</em> d'automatiser.</li>
-          <li>Tests, charte d'usage de l'IA, protection des données.</li>
+      <div class="arrow-h" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M0 7 H32 M26 1 L36 7 L26 13" fill="none" stroke="#2B2A57" stroke-width="2.5"/></svg></div>
+      <article class="stage bg-lilac">
+        <span class="stage-days">JOURS 31 → 60</span>
+        <h3>Prouver avec des quick wins</h3>
+        <p class="goal">Démarrer par les cas à plus forte valeur et à faible effort.</p>
+        <ul class="steps">
+          <li><b>Ligne de base Power BI</b>Un tableau de bord (Power Query, DAX) qui fixe le point de départ et suit l'amélioration semaine après semaine.</li>
+          <li><b>Quick win automatisation</b>Un workflow Power Automate sur l'irritant n° 1, après avoir supprimé les étapes sans valeur.</li>
+          <li><b>Quick win IA</b>Un assistant Copilot Studio (RAG) sur la base documentaire, avec un humain dans la boucle.</li>
         </ul>
-        <p class="deliv"><strong>Livrable :</strong> démo et premiers indicateurs d'adoption.</p>
+        <div class="milestone"><span class="diamond" aria-hidden="true"></span><span><strong>Livrable :</strong> 2 quick wins en démo, la ligne de base et les premiers indicateurs d'adoption.</span></div>
       </article>
-      <article class="card bg-pink phase">
-        <span class="phase-days">JOURS 61 → 90</span>
+      <div class="arrow-h" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M0 7 H32 M26 1 L36 7 L26 13" fill="none" stroke="#2B2A57" stroke-width="2.5"/></svg></div>
+      <article class="stage bg-pink">
+        <span class="stage-days">JOURS 61 → 90</span>
         <h3>Déployer et ancrer</h3>
-        <ul>
-          <li>Mise en production, ateliers et formation des utilisateurs, réseau de key users.</li>
-          <li><strong>Mesure avant/après</strong> avec des indicateurs durs : délais, erreurs, coûts de non-qualité. Pas des « heures libérées » théoriques.</li>
-          <li>Intégration des indicateurs dans le pilotage qualité et l'amélioration continue.</li>
-          <li>Gouvernance : comité mensuel, catalogue de cas d'usage, règles de qualité des données.</li>
+        <p class="goal">Passer de la démo à l'usage, et mesurer la valeur réelle.</p>
+        <ul class="steps">
+          <li><b>Mise en production</b>Tests, sécurité, protection des données et charte d'usage de l'IA.</li>
+          <li><b>Formation des utilisateurs</b>Ateliers et réseau d'utilisateurs clés pour garantir l'adoption.</li>
+          <li><b>Mesure avant / après</b>Délais, erreurs, coûts évités et cash : des indicateurs financiers, pas des heures théoriques.</li>
         </ul>
-        <p class="deliv"><strong>Livrable :</strong> bilan à 90 jours et feuille de route IA &amp; Data à 12 mois (commerce, logistique, finance).</p>
+        <div class="milestone"><span class="diamond" aria-hidden="true"></span><span><strong>Livrable :</strong> le bilan à 90 jours et la feuille de route IA &amp; Data à 12 mois.</span></div>
       </article>
+      <div class="pipe-ev"><span class="ev end" aria-hidden="true"></span>Jour 90</div>
+    </div>
+  </section>
+
+  <section class="section pad" aria-label="Framework de priorisation">
+    <p class="eyebrow">LE LIVRABLE DU MOIS 1</p>
+    <h2 class="h2">Un framework pour décider <span class="orchid">avec des chiffres</span></h2>
+    <p style="max-width:780px;font-size:17px;line-height:1.6;margin-top:0">Inspiré de la démarche de value engineering du process mining : chaque cas d'usage est évalué selon ce qu'il rapporte, ce qu'il protège et ce qu'il coûte. Les cas à forte valeur et faible effort deviennent les quick wins du mois 2.</p>
+    <div class="fw">
+      <div class="fw-card"><span class="num">01</span><h4>Impact EBITDA</h4><p>Coûts évités, productivité, pénalités et avoirs en moins.</p></div>
+      <div class="fw-card"><span class="num">02</span><h4>Impact cash</h4><p>Délais de paiement, encours, stocks immobilisés.</p></div>
+      <div class="fw-card"><span class="num">03</span><h4>Risque</h4><p>Erreurs, conformité, dépendance à une seule personne.</p></div>
+      <div class="fw-card"><span class="num">04</span><h4>Effort et faisabilité</h4><p>Qualité des données, complexité, temps jusqu'à la valeur.</p></div>
+    </div>
+    <div class="matrix" aria-label="Matrice valeur / effort">
+      <div class="quad bg-lilac"><b>Valeur forte · effort faible</b>Quick wins du mois 2</div>
+      <div class="quad bg-lavender"><b>Valeur forte · effort élevé</b>Projets de la feuille de route</div>
+      <div class="quad" style="background:var(--white)"><b>Valeur faible · effort faible</b>Si le temps le permet</div>
+      <div class="quad" style="background:var(--white);opacity:.7"><b>Valeur faible · effort élevé</b>On ne fait pas</div>
     </div>
   </section>
 
@@ -91,17 +141,17 @@
     <p class="eyebrow">POURQUOI MOI</p>
     <h2 class="h2">Dix ans à faire <span class="orchid">exactement ça</span></h2>
     <ul class="why" style="font-size:17px;max-width:880px">
-      <li><strong>10 ans</strong> d'amélioration et d'automatisation de processus, en France, au Pérou, au Royaume-Uni et en Belgique.</li>
-      <li><strong>Une cinquantaine d'automatisations</strong> livrées dans un centre de services partagés couvrant 4 pays, avec un réseau de 50 key users.</li>
+      <li><strong>Plus de 50 automatisations</strong> livrées avec Power Automate, UiPath et Power BI : 1 740 heures libérées par an, l'équivalent de ~10 ETP.</li>
+      <li>Un centre de services partagés couvrant <strong>4 pays</strong>, avec un réseau de <strong>50 utilisateurs clés</strong>.</li>
       <li><strong>Refonte complète d'un Order-to-Cash</strong> avec process mining, SAP, RPA et Power BI.</li>
       <li><strong>Plus de 400 professionnels formés</strong> : une solution qui n'est pas adoptée ne crée aucune valeur.</li>
-      <li>Aujourd'hui <strong>Head of Intelligent Automation &amp; Process Intelligence</strong> pour l'écosystème La French Tech.</li>
+      <li>Aujourd'hui <strong>Experte Senior en Intelligence des Processus &amp; Automatisation</strong> pour l'écosystème La French Tech. Ingénieure en systèmes d'information et MSc Grenoble École de Management, major de promotion.</li>
     </ul>
   </section>
 
-  <section class="section pad" aria-label="Preuves">
-    <p class="eyebrow">DÉJÀ CONSTRUIT, DÉJÀ TESTÉ</p>
-    <h2 class="h2">Deux flux Power Automate <span class="orchid">en ligne</span></h2>
+  <section class="section pad" aria-label="Cas d'usage">
+    <p class="eyebrow">CE QUE JE CONSTRUIS EN CONTINU</p>
+    <h2 class="h2">Mes cas d'usage <span class="orchid">Power Automate</span></h2>
     <div class="grid grid-3">
       <a class="card bg-white proof" href="https://github.com/madamemaritza/madamemaritza/tree/main/use-cases/01-r2r-ecb-exchange-rate">
         <span class="case-label">RECORD TO REPORT</span>
@@ -113,12 +163,17 @@
         <h3>Avances fournisseurs soldées chaque semaine</h3>
         <p>Rapprochement automatique avance ↔ facture finale par bon de commande ; seules les exceptions de plus de 60 jours vont à un humain.</p>
       </a>
+      <a class="card bg-lavender proof" href="https://github.com/madamemaritza/madamemaritza/tree/main/use-cases">
+        <span class="case-label">ET LA SUITE</span>
+        <h3>Tous les cas d'usage</h3>
+        <p>Bons de commande, factures, et de nouveaux cas Power Automate et Copilot Studio au fil de l'eau.</p>
+      </a>
     </div>
   </section>
 
   <section class="cta pad">
     <h2 class="h2">On en parle ?</h2>
-    <a class="btn btn-ink" href="mailto:mciezaa@gmail.com?subject=ifm%20%C2%B7%20IA%20%26%20Data%20Engineer">M'écrire</a>
+    <a class="btn btn-ink" href="mailto:madamemaritza.tech@gmail.com?subject=ifm%20%C2%B7%20IA%20%26%20Data%20Engineer">M'écrire</a>
     <a class="btn bg-lavender" href="https://linkedin.com/in/maritzacieza">LinkedIn</a>
     <a class="btn bg-lilac" href="../">Mon portfolio</a>
   </section>
